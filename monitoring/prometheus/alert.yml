@@ -1,0 +1,30 @@
+groups:
+  - name: shop-alerts
+    rules:
+      - alert: WorkerSlow
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (le) (
+              rate(shop_order_processing_duration_seconds_bucket[5m])
+            )
+          ) > 5
+        for: 2m
+        annotations:
+          summary: "Worker медленно обрабатывает заказы"
+          description: "p95 обработки больше 5 секунд в течение 2 минут. Текущее значение: {{ $value }} с."
+
+      - alert: RabbitQueueHigh
+        expr: |
+          sum(rabbitmq_queue_messages_ready) > 20
+        for: 2m
+        annotations:
+          summary: "В RabbitMQ накопились заказы"
+          description: "В очереди больше 20 ожидающих сообщений в течение 2 минут. Сейчас: {{ $value }}."
+
+      - alert: ApiDown
+        expr: up{job="shop-api"} == 0
+        for: 1m
+        annotations:
+          summary: "API недоступен для Prometheus"
+          description: "Prometheus не может получить метрики от {{ $labels.instance }} в течение 1 минуты."

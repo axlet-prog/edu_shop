@@ -39,3 +39,5 @@ out/
 labs
 .claude
 .mcp.json
+
+./monitoring/alertmanager/alertmanager.yml
