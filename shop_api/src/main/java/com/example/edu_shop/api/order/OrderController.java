@@ -4,7 +4,6 @@ import java.net.URI;
 import java.util.List;
 import java.util.Random;
 
-import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
