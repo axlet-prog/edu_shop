@@ -41,3 +41,4 @@ labs
 .mcp.json
 
 ./monitoring/alertmanager/alertmanager.yml
+/monitoring/alertmanager/alertmanager.yml
