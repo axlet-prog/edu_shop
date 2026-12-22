@@ -1,0 +1,9 @@
+route:
+  receiver: telegram
+
+receivers:
+  - name: telegram
+    telegram_configs:
+      - bot_token: "9297096274:AAGxJUrG7AVh2zfceNiPc-nW6EiibtfeZKc"
+        chat_id: 862059358
+        send_resolved: true

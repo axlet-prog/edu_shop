@@ -2,6 +2,7 @@ package com.example.edu_shop.api.order;
 
 import java.net.URI;
 import java.util.List;
+import java.util.Random;
 
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -20,6 +21,7 @@ import com.example.edu_shop.order.Order;
 public class OrderController {
 
 	private final OrderService orderService;
+	private final Random rnd = new Random();
 
 	public OrderController(OrderService orderService) {
 		this.orderService = orderService;
@@ -27,6 +29,10 @@ public class OrderController {
 
 	@PostMapping
 	public ResponseEntity<OrderResponse> create(@Valid @RequestBody CreateOrderRequest request) {
+
+		if (rnd.nextDouble() <= 0.0f) {
+			throw new RuntimeException("exception");
+		}
 		Order order = orderService.create(request.amount(), request.itemsCount());
 		URI location = ServletUriComponentsBuilder.fromCurrentRequest()
 				.path("/{id}")
